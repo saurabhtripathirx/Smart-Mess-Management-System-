@@ -1,0 +1,8 @@
+<%# Error page - shown for 404 and server errors (message comes from server.js) %>
+<%- include('partials/header',{title:'Error'}) %>
+<section class="card">
+  <h1>Unable to open this page</h1>
+  <p><%= message %></p>
+  <a href="/">Go to home</a>
+</section>
+<%- include('partials/footer') %>

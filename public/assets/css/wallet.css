@@ -1,0 +1,192 @@
+
+.wallet-page {
+    margin: 0;
+    padding: 0;
+    font-family: Arial, sans-serif;
+    background-color: #f1f5f9;
+    color: #1e293b;
+}
+
+/* Header */
+.wallet-page .wallet-header {
+    background-color: #172554;
+    color: white;
+    text-align: center;
+    padding: 25px;
+}
+
+.wallet-page .wallet-header h1 {
+    margin: 0 0 8px;
+}
+
+.wallet-page .wallet-header p {
+    margin: 0;
+}
+
+/* Main container */
+.wallet-page .wallet-container {
+    max-width: 900px;
+    margin: 35px auto;
+    padding: 25px;
+}
+
+.wallet-page .wallet-container > h2 {
+    color: #172554;
+}
+
+/* Balance card */
+.wallet-page .balance-card {
+    background: linear-gradient(135deg, #172554, #0f766e);
+    color: white;
+    padding: 30px;
+    border-radius: 12px;
+    margin: 25px 0;
+}
+
+.wallet-page .balance-card p {
+    font-size: 17px;
+}
+
+.wallet-page .balance-card h1 {
+    font-size: 38px;
+    margin: 15px 0;
+}
+
+.wallet-page .balance-card span {
+    font-size: 14px;
+}
+
+/* Summary cards */
+.wallet-page .wallet-summary {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 20px;
+    margin-bottom: 30px;
+}
+
+.wallet-page .summary-card {
+    background-color: white;
+    padding: 22px;
+    border-radius: 10px;
+    box-shadow: 0 3px 10px rgba(0, 0, 0, 0.05);
+}
+
+.wallet-page .summary-card h3 {
+    color: #64748b;
+}
+
+.wallet-page .summary-card p {
+    color: #0f766e;
+    font-size: 25px;
+    font-weight: bold;
+}
+
+/* Wallet sections */
+.wallet-page .wallet-section {
+    background-color: white;
+    padding: 25px;
+    border-radius: 10px;
+    margin-bottom: 25px;
+    box-shadow: 0 3px 10px rgba(0, 0, 0, 0.05);
+}
+
+.wallet-page .wallet-section h2 {
+    color: #172554;
+    margin-top: 0;
+}
+
+.wallet-page .form-group {
+    margin-bottom: 18px;
+}
+
+.wallet-page .form-group label {
+    display: block;
+    margin-bottom: 8px;
+    font-weight: bold;
+}
+
+.wallet-page .form-group input {
+    width: 100%;
+    box-sizing: border-box;
+    padding: 12px;
+    border: 1px solid #cbd5e1;
+    border-radius: 6px;
+    font-size: 15px;
+}
+
+.wallet-page button {
+    background-color: #172554;
+    color: white;
+    border: none;
+    padding: 12px 22px;
+    border-radius: 6px;
+    cursor: pointer;
+    font-size: 15px;
+}
+
+.wallet-page button:hover {
+    background-color: #0f766e;
+}
+
+.wallet-page #success-message {
+    color: #15803d;
+    font-weight: bold;
+    margin-top: 15px;
+}
+
+/* Transaction table */
+.wallet-page .table-wrapper {
+    overflow-x: auto;
+}
+
+.wallet-page table {
+    width: 100%;
+    border-collapse: collapse;
+    margin-top: 15px;
+}
+
+.wallet-page th,
+.wallet-page td {
+    padding: 13px;
+    border-bottom: 1px solid #e2e8f0;
+    text-align: center;
+}
+
+.wallet-page th {
+    background-color: #172554;
+    color: white;
+}
+
+.wallet-page .credit {
+    color: #15803d;
+    font-weight: bold;
+}
+
+.wallet-page .debit {
+    color: #dc2626;
+    font-weight: bold;
+}
+
+/* Back link */
+.wallet-page .back-link {
+    display: inline-block;
+    color: #172554;
+    font-weight: bold;
+    text-decoration: none;
+    margin: 10px 0 25px;
+}
+
+@media (max-width: 600px) {
+    .wallet-page .wallet-container {
+        margin: 15px;
+        padding: 10px;
+    }
+
+    .wallet-page .wallet-summary {
+        grid-template-columns: 1fr;
+    }
+
+    .wallet-page .balance-card h1 {
+        font-size: 30px;
+    }
+}

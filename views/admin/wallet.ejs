@@ -1,0 +1,66 @@
+<%# Admin: student wallet balances and add / deduct money %>
+<%- include('../partials/header',{title:'Wallet Management'}) %>
+<h1>Student Wallet Management</h1>
+<%# Add Wallet Transaction %>
+<section class="card">
+  <h2>Add Wallet Transaction</h2>
+  <form method="post">
+    <input type="hidden" name="_csrf" value="<%= csrfToken %>">
+    <div class="grid">
+      <select name="student_id" required>
+        <option value="">Select student</option>
+        <% students.forEach(s=>{ %>
+          <option value="<%= s.id %>"><%= s.roll_no %> — <%= s.name %></option>
+        <% }) %>
+      </select>
+      <select name="transaction_type">
+        <option value="credit">Credit / Add Money</option>
+        <option value="debit">Debit / Deduct Money</option>
+      </select>
+      <input type="number" name="amount" min=".01" step=".01" placeholder="Amount (₹)" required>
+      <input name="description" placeholder="Description">
+    </div>
+    <button>Record Transaction</button>
+  </form>
+</section>
+<%# Student Wallet Balances %>
+<section class="card table-wrap">
+  <h2>Student Wallet Balances</h2>
+  <table>
+    <tr>
+      <th>Roll No.</th>
+      <th>Student</th>
+      <th>Balance</th>
+    </tr>
+    <% rows.forEach(r=>{ %>
+      <tr>
+        <td><%= r.roll_no %></td>
+        <td><%= r.name %></td>
+        <td>₹<%= Number(r.balance).toFixed(2) %></td>
+      </tr>
+    <% }) %>
+  </table>
+</section>
+<%# Recent Transactions %>
+<section class="card table-wrap">
+  <h2>Recent Transactions</h2>
+  <table>
+    <tr>
+      <th>Date</th>
+      <th>Student</th>
+      <th>Type</th>
+      <th>Amount</th>
+      <th>Description</th>
+    </tr>
+    <% transactions.forEach(t=>{ %>
+      <tr>
+        <td><%= t.created_at %></td>
+        <td><%= t.roll_no %> — <%= t.name %></td>
+        <td><%= t.transaction_type %></td>
+        <td>₹<%= Number(t.amount).toFixed(2) %></td>
+        <td><%= t.description||'-' %></td>
+      </tr>
+    <% }) %>
+  </table>
+</section>
+<%- include('../partials/footer') %>

@@ -1,0 +1,72 @@
+<%# Admin: guest meal requests (add, approve & charge, reject, delete) %>
+<%- include('../partials/header',{title:'Guest Meal Management'}) %>
+<h1>Guest Meal Management</h1>
+<%# Add Guest Request %>
+<section class="card">
+  <h2>Add Guest Request</h2>
+  <form method="post">
+    <input type="hidden" name="_csrf" value="<%= csrfToken %>">
+    <input type="hidden" name="action" value="add">
+    <div class="grid">
+      <input name="guest_name" placeholder="Guest name" required>
+      <select name="student_id" required>
+        <option value="">Host student</option>
+        <% students.forEach(s=>{ %>
+          <option value="<%= s.id %>"><%= s.roll_no %> — <%= s.name %></option>
+        <% }) %>
+      </select>
+      <input type="date" name="visit_date" required>
+      <select name="meal_id" required>
+        <% meals.forEach(m=>{ %>
+          <option value="<%= m.id %>"><%= m.meal_name %></option>
+        <% }) %>
+      </select>
+      <input type="number" name="guest_count" value="1" min="1" required>
+      <select name="meal_category">
+        <option value="normal">Normal</option>
+        <option value="special">Special</option>
+      </select>
+    </div>
+    <textarea name="notes" placeholder="Notes"></textarea>
+    <button>Add Guest</button>
+  </form>
+</section>
+<%# Guest Requests %>
+<section class="card table-wrap">
+  <h2>Guest Requests</h2>
+  <table>
+    <tr>
+      <th>Guest</th>
+      <th>Host</th>
+      <th>Date</th>
+      <th>Meal</th>
+      <th>Count</th>
+      <th>Category</th>
+      <th>Status</th>
+      <th>Charge</th>
+      <th>Actions</th>
+    </tr>
+    <% rows.forEach(g=>{ %>
+      <tr>
+        <td><%= g.guest_name %></td>
+        <td><%= g.roll_no %> — <%= g.host_name %></td>
+        <td><%= g.visit_date %></td>
+        <td><%= g.meal_name||'-' %></td>
+        <td><%= g.guest_count %></td>
+        <td><%= g.meal_category %></td>
+        <td><%= g.status %></td>
+        <td><%= g.charged_amount==null?'-':'₹'+Number(g.charged_amount).toFixed(2) %></td>
+        <td>
+          <% if(g.status==='pending'&&!g.wallet_transaction_id){ %>
+            <form method="post">
+              <input type="hidden" name="_csrf" value="<%= csrfToken %>">
+              <input type="hidden" name="id" value="<%= g.id %>">
+              <button name="action" value="approve">Approve & Charge</button><button name="action" value="reject" class="danger">Reject</button><button name="action" value="delete" class="danger">Delete</button>
+            </form>
+          <% } %>
+        </td>
+      </tr>
+    <% }) %>
+  </table>
+</section>
+<%- include('../partials/footer') %>

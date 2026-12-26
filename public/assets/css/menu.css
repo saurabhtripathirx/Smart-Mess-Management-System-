@@ -1,0 +1,113 @@
+
+/* ===== GENERAL PAGE STYLING ===== */
+.menu-page {
+    margin: 0;
+    font-family: Arial, sans-serif;
+    background-color: #dce5f1;
+    color: #172554;
+}
+/* ===== NAVIGATION BAR ===== */
+.menu-page .navbar {
+    background-color: #172554;
+    color: rgb(252, 250, 250);
+    padding: 18px 5%;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+}
+.menu-page .navbar h2 {
+    margin: 0;
+}
+.menu-page .nav-links {
+    display: flex;
+    gap: 20px;
+    flex-wrap: wrap;
+}
+.menu-page .nav-links a {
+    color: rgb(181, 231, 160);
+    text-decoration: none;
+    font-size: 15px;
+}
+.menu-page .nav-links a:hover {
+    color: #011f1b;
+}
+/* ===== MAIN CONTENT ===== */
+.menu-page .menu-content {
+    text-align: center;
+    padding: 40px 6%;
+}
+.menu-page .menu-content h1 {
+    font-size: 32px;
+    margin-bottom: 10px;
+}
+.menu-page .subtitle {
+    color: #25303f;
+    margin-bottom: 30px;
+}
+/* ===== DAY DROPDOWN ===== */
+.menu-page .day-selection {
+    margin-bottom: 30px;
+}
+.menu-page .day-selection label {
+    font-weight: bold;
+    margin-right: 10px;
+}
+.menu-page #day {
+    padding: 10px 15px;
+    border: 1px solid #95a3b3;
+    border-radius: 6px;
+    font-size: 15px;
+    cursor: pointer;
+}
+/* ===== MEAL CARDS ===== */
+.menu-page .menu-container {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 25px;
+    max-width: 900px;
+    margin: auto;
+}
+.menu-page .meal-card {
+    background-color: rgb(249, 245, 237);
+    padding: 25px;
+    border-radius: 12px;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.08);
+    text-align: left;
+    transition: transform 0.3s;
+}
+.menu-page .meal-card:hover {
+    transform: translateY(-5px);
+}
+.menu-page .meal-card h2 {
+    color: #0f766e;
+    margin-top: 0;
+}
+.menu-page .meal-card p {
+    color: #2b4a75;
+    line-height: 1.6;
+}
+.menu-page .meal-card .price {
+    font-weight: bold;
+    color: #3b5bc3;
+}
+/* ===== FOOTER ===== */
+.menu-page .footer {
+    background-color: #1c253e;
+    color: rgb(176, 84, 84);
+    text-align: center;
+    padding: 15px;
+    margin-top: 40px;
+}
+/* ===== RESPONSIVE DESIGN ===== */
+@media (max-width: 600px) {
+    .menu-page .menu-container {
+        grid-template-columns: 1fr;
+    }
+    .menu-page .navbar {
+        gap: 15px;
+    }
+    .menu-page .nav-links {
+        gap: 12px;
+    }
+}

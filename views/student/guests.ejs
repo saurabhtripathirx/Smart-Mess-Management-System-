@@ -1,0 +1,68 @@
+<%# Student: request a guest meal and see previous requests %>
+<%- include('../partials/header',{title:'Guest Meals'}) %>
+<h1>Guest Meal Requests</h1>
+<section class="card">
+  <p>Wallet balance: ₹<%= balance.toFixed(2) %></p>
+  <form method="post" action="/student/guests">
+    <input type="hidden" name="_csrf" value="<%= csrfToken %>">
+    <div class="grid">
+      <div>
+        <label>Guest Name</label>
+        <input name="guest_name" required>
+      </div>
+      <div>
+        <label>Visit Date</label>
+        <input type="date" name="visit_date" required>
+      </div>
+      <div>
+        <label>Meal</label>
+        <select name="meal_id" required>
+          <% meals.forEach(m=>{ %>
+            <option value="<%= m.id %>"><%= m.meal_name %></option>
+          <% }) %>
+        </select>
+      </div>
+      <div>
+        <label>Guest Count</label>
+        <input type="number" name="guest_count" min="1" value="1" required>
+      </div>
+      <div>
+        <label>Category</label>
+        <select name="meal_category">
+          <option value="normal">Normal</option>
+          <option value="special">Special</option>
+        </select>
+      </div>
+    </div>
+    <label>Notes</label>
+    <textarea name="notes"></textarea>
+    <button>Submit Request</button>
+  </form>
+</section>
+<%# My Requests %>
+<section class="card table-wrap">
+  <h2>My Requests</h2>
+  <table>
+    <tr>
+      <th>Guest</th>
+      <th>Date</th>
+      <th>Meal</th>
+      <th>Count</th>
+      <th>Category</th>
+      <th>Status</th>
+      <th>Charged</th>
+    </tr>
+    <% rows.forEach(r=>{ %>
+      <tr>
+        <td><%= r.guest_name %></td>
+        <td><%= r.visit_date %></td>
+        <td><%= r.meal_name||'-' %></td>
+        <td><%= r.guest_count %></td>
+        <td><%= r.meal_category %></td>
+        <td><%= r.status %></td>
+        <td><%= r.charged_amount==null?'-':'₹'+Number(r.charged_amount).toFixed(2) %></td>
+      </tr>
+    <% }) %>
+  </table>
+</section>
+<%- include('../partials/footer') %>

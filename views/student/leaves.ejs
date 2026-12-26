@@ -1,0 +1,59 @@
+<%# Student: apply for mess off (leave) and see previous applications %>
+<%- include('../partials/header',{title:'Leave Applications'}) %>
+<h1>Leave Applications / Mess Off</h1>
+<%# Apply for Mess Off %>
+<section class="card">
+  <h2>Apply for Mess Off</h2>
+  <form method="post" action="/student/leaves">
+    <input type="hidden" name="_csrf" value="<%= csrfToken %>">
+    <div class="grid">
+      <div>
+        <label>Leave Start Date</label>
+        <input type="date" name="from_date" min="<%= new Date().toISOString().slice(0,10) %>" required>
+      </div>
+      <div>
+        <label>Leave End Date</label>
+        <input type="date" name="to_date" min="<%= new Date().toISOString().slice(0,10) %>" required>
+      </div>
+    </div>
+    <label>Select Meals to Skip</label>
+    <div class="grid">
+      <label><input style="width:auto" type="checkbox" name="meal" value="Breakfast"> Breakfast</label><label><input style="width:auto" type="checkbox" name="meal" value="Lunch"> Lunch</label><label><input style="width:auto" type="checkbox" name="meal" value="Snacks"> Snacks</label><label><input style="width:auto" type="checkbox" name="meal" value="Dinner"> Dinner</label>
+    </div>
+    <label>Reason for Mess Off</label>
+    <select name="reason" required>
+      <option value="">Select reason</option>
+      <option>Going Home</option>
+      <option>Personal Work</option>
+      <option>College Holidays</option>
+      <option>Medical Reason</option>
+      <option>Other</option>
+    </select>
+    <label>Additional Remarks</label>
+    <textarea name="remarks" rows="3"></textarea>
+    <button>Submit for Admin Approval</button>
+  </form>
+</section>
+<%# My Applications %>
+<section class="card table-wrap">
+  <h2>My Applications</h2>
+  <table>
+    <tr>
+      <th>From</th>
+      <th>To</th>
+      <th>Reason / Meals / Remarks</th>
+      <th>Status</th>
+      <th>Submitted</th>
+    </tr>
+    <% rows.forEach(r=>{ %>
+      <tr>
+        <td><%= r.from_date %></td>
+        <td><%= r.to_date %></td>
+        <td><%= r.reason %></td>
+        <td><%= r.status %></td>
+        <td><%= r.created_at %></td>
+      </tr>
+    <% }) %>
+  </table>
+</section>
+<%- include('../partials/footer') %>

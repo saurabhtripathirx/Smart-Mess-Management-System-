@@ -1,0 +1,66 @@
+<%# Student: meal feedback / complaint form and previous submissions %>
+<%- include('../partials/header',{title:'Feedback'}) %>
+<h1>Mess Feedback & Complaints</h1>
+<%# Rate Your Meal %>
+<section class="card">
+  <h2>Rate Your Meal</h2>
+  <form method="post" action="/student/feedback">
+    <input type="hidden" name="_csrf" value="<%= csrfToken %>">
+    <label>Select Meal</label>
+    <select name="meal" required>
+      <option value="">Choose a meal</option>
+      <% ['Breakfast','Lunch','Snacks','Dinner'].forEach(m=>{ %>
+        <option><%= m %></option>
+      <% }) %>
+    </select>
+    <div class="grid">
+      <% [['food_quality','Food Quality'],['taste','Food Taste'],['hygiene','Cleanliness and Hygiene'],['service','Staff Service']].forEach(([k,l])=>{ %>
+        <div>
+          <label><%= l %></label>
+          <select name="<%= k %>" required>
+            <option value="">Select rating</option>
+            <% [5,4,3,2,1].forEach(n=>{ %>
+              <option value="<%= n %>"><%= n %> — <%= ({5:'Excellent',4:'Very Good',3:'Good',2:'Average',1:'Poor'})[n] %></option>
+            <% }) %>
+          </select>
+        </div>
+      <% }) %>
+    </div>
+    <label>Suggestions / Complaints</label>
+    <textarea name="comments" rows="4"></textarea>
+    <button>Submit Feedback</button>
+  </form>
+</section>
+<%# Other Complaint %>
+<section class="card">
+  <h2>Other Complaint</h2>
+  <form method="post" action="/student/feedback">
+    <input type="hidden" name="_csrf" value="<%= csrfToken %>">
+    <label>Subject</label>
+    <input name="subject" required>
+    <label>Message</label>
+    <textarea name="message" required></textarea>
+    <button>Submit Complaint</button>
+  </form>
+</section>
+<%# Previous Feedback %>
+<section class="card table-wrap">
+  <h2>Previous Feedback</h2>
+  <table>
+    <tr>
+      <th>Subject</th>
+      <th>Message</th>
+      <th>Status</th>
+      <th>Date</th>
+    </tr>
+    <% rows.forEach(r=>{ %>
+      <tr>
+        <td><%= r.subject %></td>
+        <td><%= r.message %></td>
+        <td><%= r.status %></td>
+        <td><%= r.created_at %></td>
+      </tr>
+    <% }) %>
+  </table>
+</section>
+<%- include('../partials/footer') %>

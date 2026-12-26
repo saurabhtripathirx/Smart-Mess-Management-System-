@@ -1,0 +1,36 @@
+<%# Admin: manage meal categories (Breakfast, Lunch...) and their timings %>
+<%- include('../partials/header',{title:'Meal Categories'}) %>
+<h1>Meal Categories</h1>
+<section class="card">
+  <form method="post">
+    <input type="hidden" name="_csrf" value="<%= csrfToken %>">
+    <input type="hidden" name="action" value="add">
+    <div class="grid">
+      <input name="meal_name" placeholder="Meal name" required>
+      <input type="time" name="start_time">
+      <input type="time" name="end_time">
+    </div>
+    <button>Add Meal</button>
+  </form>
+</section>
+<section class="card table-wrap">
+  <table>
+    <tr>
+      <th>Name</th>
+      <th>Start</th>
+      <th>End</th>
+      <th>Update</th>
+      <th>Delete</th>
+    </tr>
+    <% rows.forEach(m=>{ %>
+      <tr>
+        <td><%= m.meal_name %></td>
+        <td><%= m.start_time||'-' %></td>
+        <td><%= m.end_time||'-' %></td>
+        <td><form method="post"><input type="hidden" name="_csrf" value="<%= csrfToken %>"><input type="hidden" name="action" value="update"><input type="hidden" name="id" value="<%= m.id %>"><input name="meal_name" value="<%= m.meal_name %>" required><input type="time" name="start_time" value="<%= m.start_time||'' %>"><input type="time" name="end_time" value="<%= m.end_time||'' %>"><button>Save</button></form></td>
+        <td><form method="post"><input type="hidden" name="_csrf" value="<%= csrfToken %>"><input type="hidden" name="action" value="delete"><input type="hidden" name="id" value="<%= m.id %>"><button class="danger">Delete</button></form></td>
+      </tr>
+    <% }) %>
+  </table>
+</section>
+<%- include('../partials/footer') %>

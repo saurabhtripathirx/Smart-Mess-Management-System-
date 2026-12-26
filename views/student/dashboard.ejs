@@ -1,0 +1,78 @@
+<%# Student dashboard - wallet balance, notices, menu and recent attendance %>
+<%- include('../partials/header',{title:'Student Dashboard'}) %>
+<h1>Welcome, <%= currentStudent.name %></h1>
+<div class="grid">
+  <section class="card">
+    <h3>Wallet Balance</h3>
+    <div class="stats">₹<%= balance.toFixed(2) %></div>
+    <a href="/student/wallet">View wallet</a>
+  </section>
+  <section class="card">
+    <h3>Attendance</h3>
+    <a href="/student/attendance">View attendance history</a>
+  </section>
+  <section class="card">
+    <h3>QR Attendance</h3>
+    <a href="/student/scan-qr">Scan meal QR</a>
+  </section>
+</div>
+<%# Notices %>
+<section class="card">
+  <h2>Notices</h2>
+  <% if(!notices.length){ %>
+    <p>No active notices.</p>
+  <% } %>
+  <% notices.forEach(n=>{ %>
+    <article>
+      <b><%= n.title %></b> <span class="pill"><%= n.priority %></span>
+      <p><%= n.content %></p>
+      <small><%= n.created_at %></small>
+    </article>
+    <hr>
+  <% }) %>
+</section>
+<%# Upcoming Menu %>
+<section class="card">
+  <h2>Upcoming Menu</h2>
+  <div class="table-wrap">
+    <table>
+      <tr>
+        <th>Date</th>
+        <th>Meal</th>
+        <th>Items</th>
+        <th>Nutrition</th>
+      </tr>
+      <% menus.forEach(m=>{ %>
+        <tr>
+          <td><%= m.menu_date %></td>
+          <td><%= m.meal_name %></td>
+          <td><%= m.items %></td>
+          <td><%= m.nutrition_info||'-' %></td>
+        </tr>
+      <% }) %>
+    </table>
+  </div>
+</section>
+<%# Recent Attendance %>
+<section class="card">
+  <h2>Recent Attendance</h2>
+  <div class="table-wrap">
+    <table>
+      <tr>
+        <th>Date</th>
+        <th>Meal</th>
+        <th>Category</th>
+        <th>Status</th>
+      </tr>
+      <% attendance.forEach(a=>{ %>
+        <tr>
+          <td><%= a.attendance_date %></td>
+          <td><%= a.meal_name %></td>
+          <td><%= a.meal_category %></td>
+          <td><%= a.status %></td>
+        </tr>
+      <% }) %>
+    </table>
+  </div>
+</section>
+<%- include('../partials/footer') %>

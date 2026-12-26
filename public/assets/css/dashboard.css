@@ -1,0 +1,286 @@
+
+.dashboard-page {
+    margin: 0;
+    font-family: Arial, sans-serif;
+    background-color: #f1f5f9;
+    color: #1e293b;
+}
+
+/* Sidebar */
+.dashboard-page .sidebar {
+    width: 230px;
+    height: 100vh;
+    position: fixed;
+    top: 0;
+    left: 0;
+    background-color: #172554;
+    color: white;
+    padding: 25px 15px;
+    box-sizing: border-box;
+    display: flex;
+    flex-direction: column;
+}
+
+.dashboard-page .sidebar h2 {
+    text-align: center;
+    margin-bottom: 35px;
+}
+
+.dashboard-page .sidebar nav {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+}
+
+.dashboard-page .sidebar a {
+    color: white;
+    text-decoration: none;
+    padding: 13px;
+    border-radius: 6px;
+}
+
+.dashboard-page .sidebar nav a:hover,
+.dashboard-page .sidebar nav a.active {
+    background-color: #0f766e;
+}
+
+.dashboard-page .sidebar .logout {
+    margin-top: auto;
+    background-color: #991b1b;
+    text-align: center;
+}
+
+/* Main content */
+.dashboard-page .main-content {
+    margin-left: 230px;
+    padding: 25px 35px;
+}
+
+.dashboard-page .topbar {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 25px;
+}
+
+.dashboard-page .topbar h1 {
+    margin-bottom: 5px;
+    color: #172554;
+}
+
+.dashboard-page .topbar p {
+    color: #64748b;
+}
+
+.dashboard-page .student-info {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    font-weight: bold;
+}
+
+.dashboard-page .profile-icon {
+    width: 40px;
+    height: 40px;
+    background-color: #0f766e;
+    color: white;
+    border-radius: 50%;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+/* Welcome section */
+.dashboard-page .welcome-section {
+    background-color: #172554;
+    color: white;
+    padding: 30px;
+    border-radius: 12px;
+    margin-bottom: 25px;
+}
+
+.dashboard-page .welcome-section h2 {
+    margin-top: 0;
+}
+
+/* Summary cards */
+.dashboard-page .summary-cards {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 18px;
+    margin-bottom: 35px;
+}
+
+.dashboard-page .summary-card {
+    background-color: white;
+    padding: 20px;
+    border-radius: 10px;
+    box-shadow: 0 3px 10px rgba(0, 0, 0, 0.05);
+}
+
+.dashboard-page .summary-card h3 {
+    color: #64748b;
+    font-size: 16px;
+}
+
+.dashboard-page .card-number {
+    font-size: 28px;
+    font-weight: bold;
+    color: #0f766e;
+    margin: 12px 0;
+}
+
+.dashboard-page .summary-card span {
+    display: block;
+    color: #64748b;
+    font-size: 13px;
+    margin-bottom: 15px;
+}
+
+.dashboard-page .summary-card a {
+    color: #172554;
+    font-weight: bold;
+    text-decoration: none;
+}
+
+/* Common sections */
+.dashboard-page .dashboard-section {
+    margin-bottom: 35px;
+}
+
+.dashboard-page .dashboard-section h2 {
+    color: #172554;
+    margin-bottom: 18px;
+}
+
+/* Quick access */
+.dashboard-page .quick-access {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 18px;
+}
+
+.dashboard-page .quick-card {
+    background-color: white;
+    padding: 22px;
+    border-radius: 10px;
+    text-decoration: none;
+    color: #1e293b;
+    box-shadow: 0 3px 10px rgba(0, 0, 0, 0.05);
+    transition: transform 0.2s;
+}
+
+.dashboard-page .quick-card:hover {
+    transform: translateY(-5px);
+}
+
+.dashboard-page .quick-icon {
+    font-size: 30px;
+}
+
+.dashboard-page .quick-card h3 {
+    color: #0f766e;
+}
+
+.dashboard-page .quick-card p {
+    color: #64748b;
+    font-size: 14px;
+}
+
+/* Today's menu */
+.dashboard-page .today-menu {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 18px;
+}
+
+.dashboard-page .menu-item {
+    background-color: white;
+    padding: 20px;
+    border-radius: 10px;
+    border-left: 4px solid #0f766e;
+}
+
+.dashboard-page .menu-item h3 {
+    color: #172554;
+}
+
+.dashboard-page .menu-item p {
+    color: #475569;
+}
+
+.dashboard-page .menu-item span {
+    font-size: 13px;
+    color: #64748b;
+}
+
+/* Notice board */
+.dashboard-page .notice {
+    background-color: white;
+    padding: 18px;
+    border-radius: 8px;
+    margin-bottom: 12px;
+    border-left: 4px solid #d97706;
+}
+
+.dashboard-page .notice h3 {
+    margin-top: 0;
+    color: #172554;
+}
+
+.dashboard-page .notice p {
+    color: #64748b;
+    margin-bottom: 0;
+}
+
+/* Responsive design */
+@media (max-width: 1100px) {
+    .dashboard-page .summary-cards,
+    .dashboard-page .quick-access,
+    .dashboard-page .today-menu {
+        grid-template-columns: repeat(2, 1fr);
+    }
+}
+
+@media (max-width: 700px) {
+    .dashboard-page .sidebar {
+        position: relative;
+        width: 100%;
+        height: auto;
+    }
+
+    .dashboard-page .sidebar nav {
+        display: grid;
+        grid-template-columns: repeat(2, 1fr);
+    }
+
+    .dashboard-page .sidebar .logout {
+        margin-top: 15px;
+    }
+
+    .dashboard-page .main-content {
+        margin-left: 0;
+        padding: 20px;
+    }
+
+    .dashboard-page .topbar {
+        align-items: flex-start;
+        gap: 10px;
+    }
+
+    .dashboard-page .summary-cards,
+    .dashboard-page .quick-access,
+    .dashboard-page .today-menu {
+        grid-template-columns: 1fr;
+    }
+}
+
+/* Notice popup + priority colours */
+.notice-overlay{position:fixed;inset:0;background:rgba(9,20,36,.72);display:none;align-items:center;justify-content:center;padding:18px;z-index:9999}
+.notice-modal{width:min(620px,100%);max-height:85vh;overflow:auto;background:#fff;border-radius:16px;padding:22px;box-shadow:0 18px 60px #0005}
+.notice-item{border:1px solid #e5eaf0;border-left:5px solid #64748b;border-radius:10px;padding:13px;margin:10px 0}
+.notice-item.emergency,.notice.emergency{border-left:5px solid #dc2626;background:#fff7f7}
+.notice-item.important,.notice.important{border-left:5px solid #d97706;background:#fffbeb}
+.notice-priority{font-size:11px;font-weight:800;text-transform:uppercase;letter-spacing:.06em}
+.notice-close{border:0;background:#142b4a;color:#fff;padding:10px 16px;border-radius:8px;cursor:pointer;margin-top:8px}
+.dashboard-page .sidebar nav{overflow-y:auto}

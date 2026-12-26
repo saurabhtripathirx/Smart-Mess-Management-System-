@@ -1,0 +1,65 @@
+<%# Student: scan the meal QR with the camera to mark attendance %>
+<%- include('../partials/header',{title:'Scan Attendance QR'}) %>
+<h1>Scan Attendance QR</h1>
+<section class="card">
+  <p>Scan the active QR displayed by the mess administrator. Attendance and wallet deduction are recorded together after validation.</p>
+  <div id="reader" style="max-width:500px"></div>
+  <p id="scan-result" role="status"></p>
+  <button id="retry" style="display:none">Retry Scanner</button>
+</section>
+<script src="https://unpkg.com/html5-qrcode"></script>
+<script>
+  // CSRF token from the server, needed for the POST request below
+  const csrf = <%- JSON.stringify(csrfToken) %>;
+  let scanner, busy = false;   // busy = a scan is already being sent, ignore extra reads
+
+  // Starts the camera and scans for the QR code
+  async function start() {
+    // reset the page (hide retry button, clear old message)
+    document.getElementById('retry').style.display = 'none';
+    document.getElementById('scan-result').textContent = '';
+
+    // the library comes from unpkg, so it fails to load if there is no internet
+    if (!window.Html5Qrcode) {
+      document.getElementById('scan-result').textContent = 'Scanner library failed to load. Check internet.';
+      return;
+    }
+
+    try {
+      scanner = new Html5Qrcode('reader');
+      await scanner.start(
+        { facingMode: 'environment' },                      // back camera
+        { fps: 10, qrbox: { width: 250, height: 250 } },
+        async token => {
+          // called when a QR is read - only handle the first one
+          if (busy) return;
+          busy = true;
+          try { await scanner.stop(); } catch {}
+
+          // send the token to the server, it marks attendance and deducts the money
+          const r = await fetch('/student/scan-qr', {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json', 'X-CSRF-Token': csrf },
+            body: JSON.stringify({ token, _csrf: csrf })
+          });
+          const data = await r.json();
+
+          // show success / error message from the server
+          document.getElementById('scan-result').textContent = data.message;
+          document.getElementById('retry').style.display = 'inline-block';
+        }
+      );
+    } catch (e) {
+      // usually the camera permission was denied
+      document.getElementById('scan-result').textContent = 'Camera could not start. Allow camera permission and retry.';
+      document.getElementById('retry').style.display = 'inline-block';
+    }
+  }
+
+  // Retry button starts the scanner again
+  document.getElementById('retry').addEventListener('click', () => { busy = false; start(); });
+
+  // start scanning as soon as the page opens
+  start();
+</script>
+<%- include('../partials/footer') %>

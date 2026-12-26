@@ -1,0 +1,107 @@
+
+.feedback-page {
+    margin: 0;
+    padding: 0;
+    font-family: Arial, sans-serif;
+    background-color: #f1f5f9;
+    color: #1e293b;
+}
+
+/* Header */
+.feedback-page .feedback-header {
+    background-color: #172554;
+    color: white;
+    text-align: center;
+    padding: 25px;
+}
+
+.feedback-page .feedback-header h1 {
+    margin: 0 0 8px;
+}
+
+.feedback-page .feedback-header p {
+    margin: 0;
+}
+
+/* Feedback form container */
+.feedback-page .feedback-container {
+    max-width: 650px;
+    margin: 35px auto;
+    padding: 30px;
+    background-color: white;
+    border-radius: 12px;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.08);
+}
+
+.feedback-page .feedback-container h2 {
+    text-align: center;
+    color: #172554;
+    margin-bottom: 8px;
+}
+
+.feedback-page .subtitle {
+    text-align: center;
+    color: #64748b;
+    margin-bottom: 25px;
+}
+
+/* Form fields */
+.feedback-page .form-group {
+    margin-bottom: 18px;
+}
+
+.feedback-page .form-group label {
+    display: block;
+    margin-bottom: 8px;
+    font-weight: bold;
+}
+
+.feedback-page .form-group input,
+.feedback-page .form-group select,
+.feedback-page .form-group textarea {
+    width: 100%;
+    box-sizing: border-box;
+    padding: 12px;
+    border: 1px solid #cbd5e1;
+    border-radius: 6px;
+    font-size: 15px;
+    font-family: Arial, sans-serif;
+}
+
+.feedback-page .form-group input:focus,
+.feedback-page .form-group select:focus,
+.feedback-page .form-group textarea:focus {
+    outline: none;
+    border-color: #0f766e;
+}
+
+/* Submit button */
+.feedback-page button {
+    width: 100%;
+    padding: 13px;
+    background-color: #172554;
+    color: white;
+    border: none;
+    border-radius: 6px;
+    font-size: 16px;
+    cursor: pointer;
+}
+
+.feedback-page button:hover {
+    background-color: #0f766e;
+}
+
+/* Success message */
+.feedback-page #success-message {
+    text-align: center;
+    color: #15803d;
+    font-weight: bold;
+    margin-top: 18px;
+}
+
+@media (max-width: 700px) {
+    .feedback-page .feedback-container {
+        margin: 20px;
+        padding: 20px;
+    }
+}

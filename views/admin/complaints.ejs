@@ -1,0 +1,37 @@
+<%# Admin: list of complaints and feedback, status can be changed %>
+<%- include('../partials/header',{title:'Complaints'}) %>
+<h1>Feedback & Complaints</h1>
+<section class="card table-wrap">
+  <table>
+    <tr>
+      <th>Student</th>
+      <th>Roll No.</th>
+      <th>Subject</th>
+      <th>Message</th>
+      <th>Status</th>
+      <th>Update</th>
+    </tr>
+    <% rows.forEach(r=>{ %>
+      <tr>
+        <td><%= r.name %></td>
+        <td><%= r.roll_no %></td>
+        <td><%= r.subject %></td>
+        <td><%= r.message %></td>
+        <td><%= r.status %></td>
+        <td>
+          <form method="post" action="/admin/complaints">
+            <input type="hidden" name="_csrf" value="<%= csrfToken %>">
+            <input type="hidden" name="complaint_id" value="<%= r.id %>">
+            <select name="status">
+              <% ['pending','in_progress','resolved'].forEach(s=>{ %>
+                <option <%= r.status===s?'selected':'' %>><%= s %></option>
+              <% }) %>
+            </select>
+            <button>Update</button>
+          </form>
+        </td>
+      </tr>
+    <% }) %>
+  </table>
+</section>
+<%- include('../partials/footer') %>

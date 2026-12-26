@@ -1,0 +1,39 @@
+<%# Admin: approve or reject student leave (mess off) applications %>
+<%- include('../partials/header',{title:'Leave Applications'}) %>
+<h1>Leave Applications</h1>
+<section class="card table-wrap">
+  <table>
+    <tr>
+      <th>Student</th>
+      <th>Roll No.</th>
+      <th>From</th>
+      <th>To</th>
+      <th>Reason</th>
+      <th>Status</th>
+      <th>Update</th>
+    </tr>
+    <% rows.forEach(r=>{ %>
+      <tr>
+        <td><%= r.name %></td>
+        <td><%= r.roll_no %></td>
+        <td><%= r.from_date %></td>
+        <td><%= r.to_date %></td>
+        <td><%= r.reason %></td>
+        <td><%= r.status %></td>
+        <td>
+          <form method="post" action="/admin/leaves">
+            <input type="hidden" name="_csrf" value="<%= csrfToken %>">
+            <input type="hidden" name="leave_id" value="<%= r.id %>">
+            <select name="status">
+              <% ['pending','approved','rejected'].forEach(s=>{ %>
+                <option <%= r.status===s?'selected':'' %>><%= s %></option>
+              <% }) %>
+            </select>
+            <button>Update</button>
+          </form>
+        </td>
+      </tr>
+    <% }) %>
+  </table>
+</section>
+<%- include('../partials/footer') %>

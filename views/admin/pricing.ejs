@@ -1,0 +1,42 @@
+<%# Admin: meal prices with effective-from dates %>
+<%- include('../partials/header',{title:'Meal Pricing'}) %>
+<h1>Meal Pricing</h1>
+<%# Set Price %>
+<section class="card">
+  <h2>Set Price</h2>
+  <form method="post">
+    <input type="hidden" name="_csrf" value="<%= csrfToken %>">
+    <input type="hidden" name="action" value="save">
+    <div class="grid">
+      <select name="meal_id" required>
+        <option value="">Select meal</option>
+        <% meals.forEach(m=>{ %>
+          <option value="<%= m.id %>"><%= m.meal_name %></option>
+        <% }) %>
+      </select>
+      <input type="number" name="price" min="0" step=".01" placeholder="Normal price (₹)" required>
+      <input type="date" name="effective_from" required>
+    </div>
+    <button>Save Price</button>
+  </form>
+  <p class="muted">Special meal price is calculated as twice the configured normal price, matching the supplied application logic.</p>
+</section>
+<section class="card table-wrap">
+  <table>
+    <tr>
+      <th>Meal</th>
+      <th>Price</th>
+      <th>Effective From</th>
+      <th>Action</th>
+    </tr>
+    <% rows.forEach(r=>{ %>
+      <tr>
+        <td><%= r.meal_name %></td>
+        <td>₹<%= Number(r.price).toFixed(2) %></td>
+        <td><%= r.effective_from %></td>
+        <td><form method="post"><input type="hidden" name="_csrf" value="<%= csrfToken %>"><input type="hidden" name="action" value="delete"><input type="hidden" name="id" value="<%= r.id %>"><button class="danger">Delete</button></form></td>
+      </tr>
+    <% }) %>
+  </table>
+</section>
+<%- include('../partials/footer') %>

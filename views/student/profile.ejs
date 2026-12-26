@@ -1,0 +1,26 @@
+<%# Student: view and edit profile %>
+<%- include('../partials/header',{title:'My Profile'}) %>
+<h1>My Profile</h1>
+<section class="card">
+  <form method="post" action="/student/profile">
+    <input type="hidden" name="_csrf" value="<%= csrfToken %>">
+    <label>Roll Number</label>
+    <input value="<%= s.roll_no %>" disabled>
+    <label>Name</label>
+    <input name="name" value="<%= s.name||'' %>" required>
+    <label>Email</label>
+    <input type="email" name="email" value="<%= s.email||'' %>">
+    <label>Phone</label>
+    <input name="phone" value="<%= s.phone||'' %>">
+    <label>Course</label>
+    <input name="course" value="<%= s.course||'' %>">
+    <label>Year of Study</label>
+    <input name="year_of_study" value="<%= s.year_of_study||'' %>">
+    <label>Hostel Name</label>
+    <input name="hostel_name" value="<%= s.hostel_name||'' %>">
+    <label>Room Number</label>
+    <input name="room_no" value="<%= s.room_no||'' %>">
+    <button>Update Profile</button>
+  </form>
+</section>
+<%- include('../partials/footer') %>

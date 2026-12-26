@@ -1,0 +1,25 @@
+<%# Student: attendance history %>
+<%- include('../partials/header',{title:'Attendance History'}) %>
+<h1>Attendance History</h1>
+<div class="card table-wrap">
+  <table>
+    <tr>
+      <th>Date</th>
+      <th>Meal</th>
+      <th>Category</th>
+      <th>Status</th>
+    </tr>
+    <% rows.forEach(r=>{ %>
+      <tr>
+        <td><%= r.attendance_date %></td>
+        <td><%= r.meal_name %></td>
+        <td><%= r.meal_category %></td>
+        <td><%= r.status %></td>
+      </tr>
+    <% }) %>
+  </table>
+  <% if(!rows.length){ %>
+    <p>No attendance records found.</p>
+  <% } %>
+</div>
+<%- include('../partials/footer') %>

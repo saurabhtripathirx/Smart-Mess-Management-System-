@@ -1,0 +1,10 @@
+<%# Landing page with links to the student portal and admin panel %>
+<%- include('partials/header',{title:'Home'}) %>
+<section class="card" style="text-align:center;padding:55px 20px">
+  <h1>Smart Mess Management System</h1>
+  <p class="muted">A simple and efficient platform for students and mess administrators.</p>
+  <div class="navlinks" style="justify-content:center">
+    <a class="btn" href="/student/login">Student Portal</a><a class="btn" href="/admin/login">Admin Panel</a><a href="/student/register">New Student Registration</a>
+  </div>
+</section>
+<%- include('partials/footer') %>

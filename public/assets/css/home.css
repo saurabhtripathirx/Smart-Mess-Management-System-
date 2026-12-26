@@ -1,0 +1,21 @@
+/* Homepage styles copied from the supplied Day 2 reference package.
+   Kept separate so login/student/admin page styling remains unchanged. */
+*{box-sizing:border-box}
+body{margin:0;font-family:Arial,sans-serif;background:#f4f7fb;color:#24344d}
+.site-header{height:auto;min-height:66px;background:#102a43;color:white;display:flex;align-items:center;justify-content:space-between;gap:15px;padding:15px max(5%,calc((100% - 1150px)/2));flex-wrap:wrap}
+.site-header strong{font-size:18px}
+.site-header nav{display:flex;gap:18px;flex-wrap:wrap}
+.site-header a{color:#e5eef7;text-decoration:none;font-size:14px}
+.site-header a:hover{text-decoration:underline}
+.hero{max-width:900px;margin:12vh auto 10vh;padding:50px 25px;text-align:center}
+.hero h1{font-size:clamp(32px,5vw,52px);color:#102a43;margin:18px 0}
+.hero p{font-size:17px;line-height:1.7;color:#64748b;max-width:650px;margin:0 auto 28px}
+.tag{display:inline-block;background:#dff5f1;color:#087e76;padding:8px 13px;border-radius:30px;font-size:12px;font-weight:bold}
+.hero-actions{display:flex;justify-content:center;gap:12px;flex-wrap:wrap}
+.primary,.secondary{display:inline-block;padding:12px 20px;border-radius:8px;text-decoration:none;border:0;font-weight:bold;cursor:pointer}
+.primary{background:#0d9488;color:white}
+.primary:hover{background:#0b8178}
+.secondary{background:#e2e8f0;color:#24344d}
+.secondary:hover{background:#cbd5e1}
+.site-footer{text-align:center;padding:25px;color:#8793a4;font-size:13px}
+@media(max-width:600px){.site-header{align-items:flex-start}.hero{margin:7vh auto;padding:35px 20px}.hero h1{font-size:34px}}

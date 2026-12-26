@@ -1,0 +1,27 @@
+<%# Student: wallet balance and transaction history %>
+<%- include('../partials/header',{title:'Wallet'}) %>
+<h1>My Wallet</h1>
+<section class="card">
+  <h2>Available Balance: ₹<%= balance.toFixed(2) %></h2>
+</section>
+<%# Recent Transactions %>
+<section class="card table-wrap">
+  <h2>Recent Transactions</h2>
+  <table>
+    <tr>
+      <th>Date</th>
+      <th>Type</th>
+      <th>Amount</th>
+      <th>Description</th>
+    </tr>
+    <% rows.forEach(r=>{ %>
+      <tr>
+        <td><%= r.created_at %></td>
+        <td><%= r.transaction_type %></td>
+        <td>₹<%= Number(r.amount).toFixed(2) %></td>
+        <td><%= r.description||'-' %></td>
+      </tr>
+    <% }) %>
+  </table>
+</section>
+<%- include('../partials/footer') %>

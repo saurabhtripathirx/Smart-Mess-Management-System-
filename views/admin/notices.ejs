@@ -1,0 +1,53 @@
+<%# Admin: publish, hide or delete notices %>
+<%- include('../partials/header',{title:'Notices'}) %>
+<h1>Emergency & Notice Board</h1>
+<%# Publish Notice %>
+<section class="card">
+  <h2>Publish Notice</h2>
+  <form method="post" action="/admin/notices">
+    <input type="hidden" name="_csrf" value="<%= csrfToken %>">
+    <input type="hidden" name="action" value="publish">
+    <label>Title</label>
+    <input name="title" required>
+    <label>Content</label>
+    <textarea name="content" required></textarea>
+    <div class="grid">
+      <div>
+        <label>Priority</label>
+        <select name="priority">
+          <option value="normal">Normal</option>
+          <option value="important">Important</option>
+          <option value="emergency">Emergency</option>
+        </select>
+      </div>
+      <div>
+        <label>Expiry (optional)</label>
+        <input type="datetime-local" name="expires_at">
+      </div>
+    </div>
+    <button>Publish Notice</button>
+  </form>
+</section>
+<%# Published Notices %>
+<section class="card table-wrap">
+  <h2>Published Notices</h2>
+  <table>
+    <tr>
+      <th>Title</th>
+      <th>Content</th>
+      <th>Priority</th>
+      <th>Active</th>
+      <th>Action</th>
+    </tr>
+    <% rows.forEach(n=>{ %>
+      <tr>
+        <td><%= n.title %></td>
+        <td><%= n.content %></td>
+        <td><%= n.priority %></td>
+        <td><%= n.is_active?'Yes':'No' %></td>
+        <td><form method="post" class="inline"><input type="hidden" name="_csrf" value="<%= csrfToken %>"><input type="hidden" name="action" value="toggle"><input type="hidden" name="id" value="<%= n.id %>"><input type="hidden" name="active" value="<%= n.is_active?0:1 %>"><button><%= n.is_active?'Deactivate':'Activate' %></button></form> <form method="post" class="inline"><input type="hidden" name="_csrf" value="<%= csrfToken %>"><input type="hidden" name="action" value="delete"><input type="hidden" name="id" value="<%= n.id %>"><button class="danger">Delete</button></form></td>
+      </tr>
+    <% }) %>
+  </table>
+</section>
+<%- include('../partials/footer') %>

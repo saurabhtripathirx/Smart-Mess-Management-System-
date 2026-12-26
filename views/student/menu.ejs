@@ -1,0 +1,23 @@
+<%# Student: menu for the selected date %>
+<%- include('../partials/header',{title:'Menu'}) %>
+<h1>Daily Menu</h1>
+<section class="card">
+  <form method="get" action="/student/menu">
+    <label>Select Date</label>
+    <input type="date" name="date" value="<%= date %>">
+    <button>View Menu</button>
+  </form>
+</section>
+<div class="grid">
+  <% rows.forEach(r=>{ %>
+    <section class="card">
+      <h2><%= r.meal_name %></h2>
+      <p class="muted"><%= r.start_time||'' %> - <%= r.end_time||'' %></p>
+      <h3>Menu</h3>
+      <p><%= r.items||'Menu not published yet.' %></p>
+      <h3>Nutrition Information</h3>
+      <p><%= r.nutrition_info||'Not available' %></p>
+    </section>
+  <% }) %>
+</div>
+<%- include('../partials/footer') %>

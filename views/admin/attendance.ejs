@@ -1,0 +1,63 @@
+<%# Admin: view attendance for a date and add / edit an entry by hand %>
+<%- include('../partials/header',{title:'Attendance Management'}) %>
+<h1>Attendance Management</h1>
+<%# Record / Correct Attendance %>
+<section class="card">
+  <form method="get">
+    <label>Attendance Date</label>
+    <input type="date" name="date" value="<%= date %>">
+    <button>View</button>
+  </form>
+  <h2>Record / Correct Attendance</h2>
+  <form method="post" action="/admin/attendance">
+    <input type="hidden" name="_csrf" value="<%= csrfToken %>">
+    <div class="grid">
+      <select name="student_id" required>
+        <option value="">Select student</option>
+        <% students.forEach(s=>{ %>
+          <option value="<%= s.id %>"><%= s.roll_no %> - <%= s.name %></option>
+        <% }) %>
+      </select>
+      <select name="meal_id" required>
+        <option value="">Select meal</option>
+        <% meals.forEach(m=>{ %>
+          <option value="<%= m.id %>"><%= m.meal_name %></option>
+        <% }) %>
+      </select>
+      <input type="date" name="attendance_date" value="<%= date %>" required>
+      <select name="meal_category">
+        <option value="normal">Normal</option>
+        <option value="special">Special</option>
+      </select>
+      <select name="status">
+        <option value="present">Present</option>
+        <option value="absent">Absent</option>
+        <option value="cancelled">Cancelled</option>
+      </select>
+    </div>
+    <button>Save Attendance</button>
+  </form>
+  <p class="muted">New Present attendance records automatically debit the applicable meal price. Updating an existing record changes its status/category without creating a second debit.</p>
+</section>
+<section class="card table-wrap">
+  <h2>Attendance for <%= date %></h2>
+  <table>
+    <tr>
+      <th>Student</th>
+      <th>Roll No.</th>
+      <th>Meal</th>
+      <th>Category</th>
+      <th>Status</th>
+    </tr>
+    <% rows.forEach(r=>{ %>
+      <tr>
+        <td><%= r.name %></td>
+        <td><%= r.roll_no %></td>
+        <td><%= r.meal_name %></td>
+        <td><%= r.meal_category %></td>
+        <td><%= r.status %></td>
+      </tr>
+    <% }) %>
+  </table>
+</section>
+<%- include('../partials/footer') %>

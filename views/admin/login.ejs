@@ -1,0 +1,17 @@
+<%# Admin login form %>
+<%- include('../partials/header',{title:'Admin Login'}) %>
+<section class="card auth">
+  <h1>Administrator Login</h1>
+  <% if(error){ %>
+    <div class="alert error"><%= error %></div>
+  <% } %>
+  <form method="post" action="/admin/login">
+    <input type="hidden" name="_csrf" value="<%= csrfToken %>">
+    <label>Username</label>
+    <input name="username" required>
+    <label>Password</label>
+    <input type="password" name="password" required>
+    <button>Login</button>
+  </form>
+</section>
+<%- include('../partials/footer') %>

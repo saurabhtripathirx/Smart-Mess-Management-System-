@@ -1,0 +1,55 @@
+<%# Admin: generate the attendance QR code for a meal %>
+<%- include('../partials/header',{title:'Generate Attendance QR'}) %>
+<h1>Generate Attendance QR</h1>
+<section class="card">
+  <form method="post">
+    <input type="hidden" name="_csrf" value="<%= csrfToken %>">
+    <div class="grid">
+      <div>
+        <label>Meal</label>
+        <select name="meal_id" id="meal" required>
+          <option value="">Select meal</option>
+          <% meals.forEach(m=>{ %>
+            <option value="<%= m.id %>" <%= typeof meal!=='undefined'&&meal.id===m.id?'selected':'' %>><%= m.meal_name %></option>
+          <% }) %>
+        </select>
+      </div>
+      <div>
+        <label>Category</label>
+        <select name="meal_category" id="category">
+          <option value="normal">Normal</option>
+          <option value="special" <%= typeof category!=='undefined'&&category==='special'?'selected':'' %>>Special</option>
+        </select>
+      </div>
+    </div>
+    <button>Generate QR</button>
+  </form>
+  <% if(typeof qrData!=='undefined'&&qrData){ %>
+    <div class="card" style="text-align:center">
+      <h2><%= meal.meal_name %> — <%= category %></h2>
+      <img src="<%= qrData %>" alt="Attendance QR" style="width:280px;max-width:100%">
+      <p>QR validity: 3 hours</p>
+      <p>Keep this QR private and display it only for the selected meal.</p>
+      <p>Expires: <%= expires.toLocaleString() %></p>
+    </div>
+  <% } %>
+</section>
+<%# Active QR Sessions %>
+<section class="card table-wrap">
+  <h2>Active QR Sessions</h2>
+  <table>
+    <tr>
+      <th>Meal</th>
+      <th>Category</th>
+      <th>Expires</th>
+    </tr>
+    <% active.forEach(q=>{ %>
+      <tr>
+        <td><%= q.meal_name %></td>
+        <td><%= q.meal_category %></td>
+        <td><%= q.expires_at %></td>
+      </tr>
+    <% }) %>
+  </table>
+</section>
+<%- include('../partials/footer') %>

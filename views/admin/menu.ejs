@@ -1,0 +1,44 @@
+<%# Admin: weekly menu editor %>
+<%- include('../partials/header',{title:'Menu Management'}) %>
+<h1>Weekly Menu Management</h1>
+<section class="card">
+  <form method="get">
+    <label>Week Starting Date</label>
+    <input type="date" name="week_start" value="<%= date %>">
+    <button>Load Week</button>
+  </form>
+  <p>Use the form below to add or update menu entries for dates in the selected week.</p>
+</section>
+<section class="card">
+  <form method="post" action="/admin/menu">
+    <input type="hidden" name="_csrf" value="<%= csrfToken %>">
+    <input type="hidden" name="week_start" value="<%= date %>">
+    <div class="grid">
+      <%
+        // loop over the 7 days of the week, and for each day over every meal
+        for (let day = 0; day < 7; day++) {
+          const d = new Date(date + 'T00:00:00');
+          d.setDate(d.getDate() + day);
+          const ds = d.toISOString().slice(0, 10);   // YYYY-MM-DD of this day
+          meals.forEach(m => {
+            // existing menu for this meal and day (empty object if nothing saved yet)
+            const old = rows.find(r => String(r.menu_date).slice(0, 10) === ds && r.meal_id === m.id) || {};
+      %>
+        <div class="card">
+          <h3><%= ds %> — <%= m.meal_name %></h3>
+          <input type="hidden" name="menu[<%= day*meals.length+meals.indexOf(m) %>][date]" value="<%= ds %>">
+          <input type="hidden" name="menu[<%= day*meals.length+meals.indexOf(m) %>][meal_id]" value="<%= m.id %>">
+          <label>Menu Items</label>
+          <textarea name="menu[<%= day*meals.length+meals.indexOf(m) %>][items]"><%= old.items||'' %></textarea>
+          <label>Nutrition Information</label>
+          <textarea name="menu[<%= day*meals.length+meals.indexOf(m) %>][nutrition_info]"><%= old.nutrition_info||'' %></textarea>
+        </div>
+      <%
+          });
+        }
+      %>
+    </div>
+    <button>Save Weekly Menu</button>
+  </form>
+</section>
+<%- include('../partials/footer') %>

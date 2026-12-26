@@ -1,0 +1,36 @@
+<%# Admin dashboard - summary numbers and latest attendance %>
+<%- include('../partials/header',{title:'Admin Dashboard'}) %>
+<h1>Administrator Dashboard</h1>
+<div class="grid">
+  <% Object.entries(stats).forEach(([k,v])=>{ %>
+    <section class="card">
+      <h3><%= k[0].toUpperCase()+k.slice(1) %></h3>
+      <div class="stats"><%= v %></div>
+    </section>
+  <% }) %>
+</div>
+<%# Recent Attendance %>
+<section class="card">
+  <h2>Recent Attendance</h2>
+  <div class="table-wrap">
+    <table>
+      <tr>
+        <th>Date</th>
+        <th>Student</th>
+        <th>Roll No.</th>
+        <th>Meal</th>
+        <th>Status</th>
+      </tr>
+      <% recent.forEach(r=>{ %>
+        <tr>
+          <td><%= r.attendance_date %></td>
+          <td><%= r.name %></td>
+          <td><%= r.roll_no %></td>
+          <td><%= r.meal_name %></td>
+          <td><%= r.status %></td>
+        </tr>
+      <% }) %>
+    </table>
+  </div>
+</section>
+<%- include('../partials/footer') %>
