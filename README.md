@@ -169,7 +169,7 @@ Open the local application URL in your browser.
 
 **Institute:** Institute of Engineering and Technology (IET), Lucknow
 
-**Academic Year:** [Add your academic year]
+**Academic Year:** [2025-26]
 
 ## License
 
